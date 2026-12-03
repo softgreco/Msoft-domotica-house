@@ -1,0 +1,33 @@
+# Gradle / Android build outputs
+.gradle/
+build/
+**/build/
+captures/
+.cxx/
+
+# Local SDK path and machine-specific config
+local.properties
+
+# APKs belong in GitHub Releases, not git history
+*.apk
+*.ap_
+*.aab
+
+# Signing material (never commit)
+*.keystore
+*.jks
+*.p12
+*.pem
+keystore.properties
+
+# IDE / OS
+.idea/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+*.swp
+*~
+
+# Misc
+*.log

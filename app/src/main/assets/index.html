@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Msoft-domotica-house</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="stage"><div class="app" id="app">
+ <!-- HEADER -->
+ <div class="hdr">
+  <div class="brand">
+   <img class="emblem" src="logo-mavarez-emblem.png" alt="Mavarez Energy Group">
+   <div class="word">MSOFT-DOMOTICA-HOUSE</div>
+   <div class="sep"></div>
+   <div class="badge" id="devName">CASSANDRA</div>
+  </div>
+  <div class="hr">
+   <div class="chip" id="chipVoice" style="display:none"><span class="dot"></span><b>Cassandra escuchando</b></div>
+   <div class="chip" title="Temperatura ambiente (Broadlink RM Pro / sensor Wi-Fi)"><svg width="9" height="14" viewBox="0 0 10 18" fill="none" stroke="#38BDF8" stroke-width="1.6"><path d="M3 11V3a2 2 0 0 1 4 0v8a3.5 3.5 0 1 1-4 0z"/></svg><span>Ambiente <b class="mono" id="hAmb">— °C</b></span></div>
+   <div class="chip" title="Tablet Cassandra: batería y temperatura"><span>Tablet <b class="mono" id="hTab">—</b></span></div>
+   <div class="chip" id="chipEf"><span class="dot" id="efDot"></span><span>EcoFlow <b id="efState">Demo</b></span></div>
+   <div class="chip"><svg width="10" height="13" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"><path d="M12 3a4 4 0 0 0-4 4v5a4 4 0 0 0 8 0V7a4 4 0 0 0-4-4z"/><path d="M5 12a7 7 0 0 0 14 0M12 19v2"/></svg><span>Alexa <b id="alexaState">Rutinas</b></span></div>
+   <div class="modeb" id="modeBadge">DEMO</div>
+   <div class="time mono"><span id="clock">--:--</span><small id="tzl">VET</small></div>
+   <button class="ib" id="btnLog" title="Historial"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B97A8" stroke-width="1.8" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></button>
+   <button class="ib" id="btnSet" title="Ajustes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B97A8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+ </div>
+
+ <div class="main">
+  <!-- ENERGIA -->
+  <div class="panel">
+   <div class="ptitle">
+    <div><div class="eyebrow">Energía</div><div class="h1">EcoFlow DELTA Pro</div>
+     <div class="subtag"><span class="dot"></span>API Oficial Directa · Wi-Fi</div></div>
+    <div class="pr"><div class="live" id="efLive"><span class="dot"></span>EN VIVO</div><span class="tbadge mono" id="tEf">— °C</span></div>
+   </div>
+   <div class="hero">
+    <div class="ring">
+     <svg width="148" height="148" viewBox="0 0 176 176">
+      <defs><filter id="g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+      <circle cx="88" cy="88" r="76" fill="none" stroke="#1A2230" stroke-width="10"/>
+      <circle id="ringArc" cx="88" cy="88" r="76" fill="none" stroke="#38BDF8" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 477.52" transform="rotate(-90 88 88)" filter="url(#g)" style="transition:stroke-dasharray .8s"/>
+      <circle cx="88" cy="88" r="62" fill="none" stroke="#1A2230" stroke-width="1" stroke-dasharray="2 5"/>
+     </svg>
+     <div class="c"><div class="pct mono"><b id="soc" style="font-weight:300">--</b><span>%</span></div><div class="cap">BATERÍA</div></div>
+    </div>
+    <div class="hstats">
+     <div class="big" id="remain">--<small>restantes</small></div>
+     <div class="pill amb" id="efStatus"><span class="dot amb"></span><span id="efStatusT">—</span></div>
+     <div class="mini">
+      <div style="flex:1.45"><div class="lbl">Voltaje AC</div><div class="val mono" id="acV">— <small>V</small></div></div>
+      <div><div class="lbl">Solar</div><div class="val mono" id="solarW">—<small>W</small></div></div>
+     </div>
+    </div>
+   </div>
+   <div class="kpis">
+    <div class="kpi on"><div class="lbl">Salida</div><div class="val mono" id="outW">—<small>W</small></div></div>
+    <div class="kpi"><div class="lbl">Entrada AC/Solar</div><div class="val mono" id="inW">—<small>W</small></div></div>
+    <div class="kpi"><div class="lbl">Capacidad LFP</div><div class="val mono">3,600<small>Wh</small></div></div>
+   </div>
+   <div class="chart">
+    <div class="chead"><div class="lbl">Consumo · últimos 60 min</div><div class="r mono">Prom. <b id="avgW">—</b> · Pico <b id="peakW">—</b></div></div>
+    <svg id="ch" viewBox="0 0 520 170" preserveAspectRatio="none"></svg>
+   </div>
+   <div class="tg">
+    <div class="tgl" data-act="ef.ac"><span>AC 120V<span class="s" id="acS">—</span></span><div class="sw" id="swAc"></div></div>
+    <div class="tgl" data-act="ef.dc"><span>DC 12V / USB<span class="s" id="dcS">—</span></span><div class="sw" id="swDc"></div></div>
+   </div>
+  </div>
+
+  <!-- HOGAR -->
+  <div class="panel">
+   <div class="ptitle">
+    <div><div class="eyebrow">Domótica Wi-Fi</div><div class="h1">Hogar</div>
+     <div class="subtag"><span class="dot"></span>Alexa + Wi-Fi directo desde Cassandra · Sin hub ni servidor</div></div>
+    <div class="live" style="color:var(--mu)">9 EQUIPOS ·&nbsp;<span style="color:var(--ac)" id="onlineT">DEMO</span></div>
+   </div>
+   <div class="rgrid">
+    <div class="alexa">
+     <div class="mic"><svg width="12" height="14" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.1" stroke-linecap="round"><path d="M12 3a4 4 0 0 0-4 4v5a4 4 0 0 0 8 0V7a4 4 0 0 0-4-4z"/><path d="M5 12a7 7 0 0 0 14 0M12 19v2"/></svg></div>
+     <div><div class="al">Echo Dot · Alexa</div><div class="as">Rutinas + voz “Cassandra”</div></div>
+     <span class="tbadge na mono">— °C</span>
+     <div class="grow"></div>
+     <button class="qb" data-act="alexa.noche">Modo noche</button>
+     <button class="qb" data-act="alexa.ahorro">Ahorro batería</button>
+     <button class="qb p" id="btnVoice">Comando voz</button>
+     <button class="qb" id="btnCmds">Comandos</button>
+     <button class="qb" id="btnAlexa">Alexa ↗</button>
+    </div>
+    <div class="sec">Control IR · Broadlink RM Pro (Cuarto) · FK-UFO-R4 (Sala)</div>
+    <div class="row r3">
+     <div class="dc">
+      <div class="dh"><div><div class="dn">Aire Cuarto</div><div class="ds">Broadlink RM Pro · IR</div></div>
+       <div class="st2"><span class="tbadge mono tRm">— °C</span><button class="onp" id="acP" data-act="ac.power">OFF</button></div></div>
+      <div class="temp"><button class="tb" data-act="ac.temp_down">−</button><div class="tv mono"><span id="acT">21</span><small>°C</small></div><button class="tb" data-act="ac.temp_up">+</button></div>
+      <div class="modes"><button class="m" data-act="ac.mode" data-v="frio">Frío</button><button class="m" data-act="ac.mode" data-v="ventilador">Ventilador</button><button class="m" data-act="ac.mode" data-v="seco">Seco</button></div>
+      <div class="warn hide" id="acWarn"><span class="dot amb"></span><span>DELTA Pro en batería · aire ~500–900 W</span></div>
+     </div>
+     <div class="dc">
+      <div class="dh"><div><div class="dn">TV Cuarto</div><div class="ds">Broadlink RM Pro · IR</div></div>
+       <div class="st2"><span class="tbadge mono tRm">— °C</span><span class="onp" id="tvP">OFF</span></div></div>
+      <button class="b p pw" data-act="tv.power"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>Encender / Apagar</button>
+      <div class="btns" style="grid-template-columns:1fr 1fr"><button class="b" data-act="tv.vol_down">Vol −</button><button class="b" data-act="tv.vol_up">Vol +</button><button class="b" data-act="tv.mute">Mute</button><button class="b" data-act="tv.input">HDMI</button></div>
+     </div>
+     <div class="dc">
+      <div class="dh"><div><div class="dn">IR Sala</div><div class="ds">FK-UFO-R4 · IR Wi-Fi</div></div>
+       <div class="st2"><span class="tbadge na mono">— °C</span></div></div>
+      <div class="irrow" style="margin-top:9px"><span>TV Sala <span class="onp" id="stvP" style="margin-left:4px">OFF</span></span><button class="b p" data-act="sala.tv_power">⏻</button></div>
+      <div class="irrow"><span>Aire Sala <span class="onp" id="sacP" style="margin-left:4px">OFF</span></span><button class="b p" data-act="sala.ac_power">⏻</button></div>
+      <div class="btns" style="grid-template-columns:1fr 1fr 1fr 1fr"><button class="b" data-act="sala.vol_down">Vol−</button><button class="b" data-act="sala.vol_up">Vol+</button><button class="b" data-act="sala.temp_down">T−</button><button class="b" data-act="sala.temp_up">T+</button></div>
+     </div>
+    </div>
+    <div class="sec">Aspiradoras Robot · Xiaomi E5 (C108) · Wi-Fi</div>
+    <div class="row r2">
+     <div class="dc" id="vac1">
+      <div class="dh"><div><div class="dn">Xiaomi E5 · Sala</div><div class="ds">Wi-Fi directo (Xiaomi)</div></div>
+       <div class="st2"><span class="tbadge na mono">— °C</span><span class="st"><span class="dot vd"></span><span class="vs">—</span></span></div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:7px"><span class="lbl">Batería</span><span class="mono vb" style="font-size:12px">—</span></div>
+      <div class="bar"><i class="vbar" style="width:0%"></i></div>
+      <div class="btns" style="grid-template-columns:repeat(4,1fr)"><button class="b" data-act="vac1.start">Iniciar</button><button class="b" data-act="vac1.pause">Pausar</button><button class="b" data-act="vac1.dock">Base</button><button class="b" data-act="vac1.find">Buscar</button></div>
+     </div>
+     <div class="dc" id="vac2">
+      <div class="dh"><div><div class="dn">Xiaomi E5 · Cuartos</div><div class="ds">Wi-Fi directo (Xiaomi)</div></div>
+       <div class="st2"><span class="tbadge na mono">— °C</span><span class="st"><span class="dot vd"></span><span class="vs">—</span></span></div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:7px"><span class="lbl">Batería</span><span class="mono vb" style="font-size:12px">—</span></div>
+      <div class="bar"><i class="vbar" style="width:0%"></i></div>
+      <div class="btns" style="grid-template-columns:repeat(4,1fr)"><button class="b" data-act="vac2.start">Iniciar</button><button class="b" data-act="vac2.pause">Pausar</button><button class="b" data-act="vac2.dock">Base</button><button class="b" data-act="vac2.find">Buscar</button></div>
+     </div>
+    </div>
+    <div class="sec">Enchufes e Interruptor · Wi-Fi LAN</div>
+    <div class="row r3">
+     <div class="dc plug" data-act="sp3.toggle"><div><div class="dn">Broadlink SP3</div><div class="ds">Enchufe 15 A · <span id="sp3S">—</span></div></div><div class="st2"><span class="tbadge na mono">— °C</span><div class="sw" id="sp3Sw"></div></div></div>
+     <div class="dc plug" data-act="tapo.toggle"><div><div class="dn">TP-Link Tapo mini</div><div class="ds">Enchufe · <span id="tapoS">—</span></div></div><div class="st2"><span class="tbadge na mono">— °C</span><div class="sw" id="tapoSw"></div></div></div>
+     <div class="dc plug" data-act="lum.toggle"><div><div class="dn">Lumistar LED109</div><div class="ds">Interruptor 16 A · <span id="lumS">—</span></div></div><div class="st2"><span class="tbadge na mono">— °C</span><div class="sw" id="lumSw"></div></div></div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="wm" id="wm">MSOFT-DOMOTICA-HOUSE v1.0.0 · 100% EN TABLET CASSANDRA</div>
+
+ <!-- SETTINGS -->
+ <div class="ov" id="ovSet"><div class="sheet wide">
+  <div class="shd"><div><div class="eyebrow">Ajustes</div><div class="h1">Cassandra · Configuración local</div></div><button class="btn" data-close="ovSet">Cerrar</button></div>
+  <div class="sbody" id="setBody"></div>
+  <div class="sfoot"><span class="note" style="margin-right:auto">Campos secretos vacíos = se conserva el valor guardado · escribe “-” para borrarlo. Nada se envía fuera de la tablet salvo a los servicios que configures.</span><button class="btn" data-close="ovSet">Cancelar</button><button class="btn p" id="btnSave">Guardar</button></div>
+ </div></div>
+
+ <!-- HISTORIAL -->
+ <div class="ov" id="ovLog"><div class="sheet wide">
+  <div class="shd"><div><div class="eyebrow">Historial local</div><div class="h1">Comandos y eventos · guardado en Cassandra</div></div><button class="btn" data-close="ovLog">Cerrar</button></div>
+  <div class="filters">
+   <select id="fWhen"><option value="today">Hoy</option><option value="all">Todo</option></select>
+   <select id="fDev"><option value="">Todos los equipos</option></select>
+   <select id="fOrig"><option value="">Todos los orígenes</option><option value="Cassandra">Cassandra (botón)</option><option value="Cassandra (voz)">Cassandra (voz)</option><option value="Externo">Externo (Alexa/app)</option><option value="Alerta">Alertas teléfono</option><option value="Sistema">Sistema</option></select>
+   <span class="note" id="logCount" style="margin-left:auto"></span>
+   <button class="btn" id="btnCsv">Exportar CSV</button><button class="btn" id="btnClr">Borrar</button>
+  </div>
+  <div class="sbody" style="padding-top:0"><table class="log"><thead><tr><th>Hora</th><th>Equipo</th><th>Acción</th><th>Origen</th><th>Resultado</th></tr></thead><tbody id="logRows"></tbody></table>
+  <p class="note" style="margin-top:12px">Los Echo usan la palabra “Alexa” (límite de Amazon) y la tablet no puede escuchar su audio. Aquí se registra lo que Cassandra ejecuta y los cambios de estado que detecta al consultar los equipos (etiquetados “Externo”). El historial de voz completo de Alexa está en la app Alexa → Ajustes → Privacidad de Alexa → Historial de voz.</p></div>
+ </div></div>
+
+ <!-- COMANDOS / VOZ -->
+ <div class="ov" id="ovCmd"><div class="sheet">
+  <div class="shd"><div><div class="eyebrow">Voz</div><div class="h1">“Cassandra, …” y comandos Alexa</div></div><button class="btn" data-close="ovCmd">Cerrar</button></div>
+  <div class="sbody">
+   <div class="fs"><h3>Simular / escribir comando “Cassandra”</h3>
+    <div style="display:flex"><div class="f" style="flex:1"><input id="vIn" value="Cassandra, enciéndeme el aire acondicionado"></div><button class="btn p" id="vRun" style="margin-left:8px">Ejecutar</button></div>
+    <div class="chips" id="vChips"></div>
+    <div class="note" id="vOut" style="margin-top:6px"></div>
+   </div>
+   <div class="fs"><h3>Cómo fluye la voz</h3><p class="note"><b>Cassandra (micrófono de la tablet)</b> → app → rutina Alexa (puente, URL en Ajustes) o Wi-Fi local → skill Broadlink → <b>RM Pro</b> IR → aire. La escucha continua sin conexión (Vosk, español) llega en v1.1; en v1.0 se usa este cuadro. En los Echo dices <b>“Alexa, Cassandra enciende el aire”</b> (rutina de Alexa con esa frase).</p></div>
+   <div class="fs"><h3>Frases sugeridas para rutinas Alexa</h3><ul class="cmdl">
+    <li><b>“Alexa, Cassandra enciende el aire”</b> · aire del cuarto (skill Broadlink)</li>
+    <li><b>“Alexa, pon el aire del cuarto en 21 grados”</b></li>
+    <li><b>“Alexa, enciende / apaga el televisor del cuarto”</b></li>
+    <li><b>“Alexa, enciende la aspiradora de la sala”</b> · <b>“…manda la aspiradora a la base”</b></li>
+    <li><b>“Alexa, apaga el enchufe Broadlink / Tapo”</b> · <b>“Alexa, enciende la luz”</b> (Lumistar)</li>
+    <li><b>“Alexa, modo noche”</b> · <b>“Alexa, ahorro batería”</b> (rutinas propias)</li></ul></div>
+  </div>
+ </div></div>
+
+ <div class="toast" id="toast"></div>
+ <div id="dim"></div>
+</div></div>
+<script src="voice.js"></script>
+<script src="app.js"></script>
+</body></html>

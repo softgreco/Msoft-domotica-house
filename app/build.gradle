@@ -1,0 +1,29 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.mavarez.msoftdomoticahouse'
+    compileSdk 34
+    buildToolsVersion '37.0.0'
+
+    defaultConfig {
+        applicationId 'com.mavarez.msoftdomoticahouse'
+        minSdk 24
+        targetSdk 34
+        versionCode 10000
+        versionName '1.0.0'
+    }
+    buildTypes {
+        debug { }
+        release { minifyEnabled false }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    lint { abortOnError false; checkReleaseBuilds false }
+}
+
+dependencies {
+    // No Google Play Services / Firebase / AndroidX: plain Android SDK only (Fire OS safe).
+    testImplementation 'junit:junit:4.13.2'
+}
